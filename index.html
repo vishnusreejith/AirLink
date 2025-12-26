@@ -2,38 +2,29 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AirLink India - Health Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AirLink India - Mobile Optimized</title>
     <style>
         :root {
-            /* Brand Colors - Indigo for UI */
             --brand: #4F46E5; 
             --brand-light: #EEF2FF;
             --brand-dark: #3730A3;
             
-            /* UI Neutrals */
             --dark: #1F2937;
             --gray: #6B7280;
             --light-bg: #F3F4F6;
             --white: #ffffff;
             
-            /* Risk Colors */
             --risk-low: #10B981;
             --risk-mod: #F59E0B;
             --risk-high: #EF4444;
             --risk-severe: #7F1D1D;
 
-            /* CPCB Standard Colors (India) */
-            --cpcb-good: #059669;       
-            --cpcb-satisfactory: #84CC16; 
-            --cpcb-moderate: #EAB308;   
-            --cpcb-poor: #F97316;       
-            --cpcb-very-poor: #DC2626;  
-            --cpcb-severe: #991B1B;     
-
             --radius: 16px;
             --shadow: 0 4px 20px rgba(0,0,0,0.05);
         }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -46,7 +37,7 @@
             justify-content: center;
         }
 
-        /* --- Layout --- */
+        /* --- Mobile Responsive Layout --- */
         .app-container {
             width: 100%;
             max-width: 480px; 
@@ -58,48 +49,50 @@
             flex-direction: column;
             position: relative;
             height: 90vh; 
-            max-height: 800px;
+            max-height: 850px;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 0; background: var(--white); }
+            .app-container { 
+                height: 100vh; 
+                max-height: none; 
+                border-radius: 0; 
+                box-shadow: none;
+            }
         }
 
         header {
-            padding: 18px 24px;
+            padding: 15px 20px;
             background: var(--white);
             border-bottom: 1px solid #f0f0f0;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 10;
+            flex-shrink: 0;
         }
 
         .brand { 
-            font-size: 1.3rem; 
+            font-size: 1.2rem; 
             font-weight: 800; 
             color: var(--brand); 
-            display: flex; 
-            align-items: center; 
-            gap: 10px;
-            letter-spacing: -0.5px;
+            display: flex; align-items: center; gap: 8px;
         }
 
         .settings-btn { 
             background: var(--brand-light); 
-            border: none; 
-            width: 40px; 
-            height: 40px; 
-            border-radius: 50%; 
-            color: var(--brand); 
-            cursor: pointer; 
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.2s; 
+            border: none; width: 36px; height: 36px; border-radius: 50%; 
+            color: var(--brand); cursor: pointer; display: flex; align-items: center; justify-content: center;
         }
-        .settings-btn:hover { background: #E0E7FF; transform: rotate(15deg); }
 
         .content { 
-            padding: 24px; 
+            padding: 20px; 
             flex-grow: 1; 
             overflow-y: auto; 
             scroll-behavior: smooth; 
             background: #FAFAFA;
+            -webkit-overflow-scrolling: touch;
         }
 
         /* --- Cards --- */
@@ -107,150 +100,140 @@
             background: var(--white);
             border: 1px solid #eee;
             border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 20px;
+            padding: 18px;
+            margin-bottom: 15px;
             box-shadow: var(--shadow);
         }
 
         .section-title {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             color: var(--gray);
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            display: flex; align-items: center; gap: 6px;
         }
 
         /* --- Inputs --- */
-        .input-group { position: relative; margin-bottom: 10px; }
         input[type="text"], input[type="date"] {
-            width: 100%; 
-            padding: 16px; 
-            border: 2px solid #E5E7EB; 
-            border-radius: 12px; 
-            font-size: 1rem; 
-            box-sizing: border-box; 
-            outline: none; 
-            transition: all 0.2s;
-            background: #F9FAFB;
+            width: 100%; padding: 14px; 
+            border: 2px solid #E5E7EB; border-radius: 12px; 
+            font-size: 1rem; outline: none; background: #F9FAFB; color: var(--dark);
             font-family: inherit;
-            color: var(--dark);
         }
-        input[type="text"]:focus, input[type="date"]:focus { 
-            border-color: var(--brand); 
-            background: var(--white);
-            box-shadow: 0 0 0 4px var(--brand-light); 
-        }
+        input:focus { border-color: var(--brand); background: var(--white); }
 
-        /* --- Chips (Profile) --- */
-        .toggle-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        /* --- Chips --- */
+        .toggle-row { display: flex; gap: 8px; flex-wrap: wrap; }
         .chip {
-            background: #F3F4F6; 
-            padding: 10px 18px; 
-            border-radius: 30px; 
-            font-size: 0.9rem; 
-            cursor: pointer; 
-            border: 2px solid transparent; 
-            transition: all 0.2s ease;
-            color: #4B5563;
-            font-weight: 500;
+            background: #F3F4F6; padding: 8px 14px; border-radius: 20px; 
+            font-size: 0.85rem; cursor: pointer; border: 1px solid transparent; 
+            color: #4B5563; font-weight: 500;
         }
-        .chip:hover { background: #E5E7EB; }
         .chip.active { 
-            background: var(--brand-light); 
-            color: var(--brand); 
-            border-color: var(--brand); 
-            font-weight: 700; 
-            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.15);
+            background: var(--brand-light); color: var(--brand); 
+            border-color: var(--brand); font-weight: 700; 
         }
 
-        /* --- Symptom Grid --- */
-        .symptom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        /* --- Symptoms --- */
+        .symptom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .symptom-btn {
-            background: var(--white); 
-            border: 2px solid #E5E7EB; 
-            border-radius: 12px; 
-            padding: 15px 5px; 
-            text-align: center; 
-            font-size: 0.8rem; 
-            cursor: pointer; 
-            transition: all 0.2s; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            gap: 8px; 
-            color: #6B7280;
-            font-weight: 500;
+            background: var(--white); border: 2px solid #E5E7EB; 
+            border-radius: 12px; padding: 12px 4px; text-align: center; 
+            font-size: 0.75rem; cursor: pointer; 
+            display: flex; flex-direction: column; align-items: center; gap: 6px; 
+            color: #6B7280; font-weight: 500;
         }
-        .symptom-btn i { font-size: 1.5rem; }
-        .symptom-btn:hover { border-color: #D1D5DB; background: #F9FAFB; }
-        
+        .symptom-btn i { font-size: 1.4rem; }
         .symptom-btn.selected { 
-            background: var(--brand-light); 
-            color: var(--brand); 
-            border-color: var(--brand); 
-            font-weight: 700;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+            background: var(--brand-light); color: var(--brand); 
+            border-color: var(--brand); font-weight: 700;
         }
 
-        /* --- Buttons --- */
+        /* --- Main Button --- */
         .analyze-btn {
-            width: 100%; 
-            padding: 18px; 
-            background: var(--brand); 
-            color: white; 
-            border: none; 
-            border-radius: 14px; 
-            font-size: 1.1rem; 
-            font-weight: 700; 
-            cursor: pointer; 
-            margin-top: 20px; 
-            transition: all 0.2s; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            gap: 10px;
-            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
-        }
-        .analyze-btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
-        .analyze-btn:disabled { background: #9CA3AF; cursor: not-allowed; box-shadow: none; }
-
-        .portal-btn {
-            background: var(--dark);
-            color: white;
-            margin-top: 15px;
-            border: none;
-            width: 100%;
-            padding: 16px;
-            border-radius: 12px;
-            font-weight: 600;
-            cursor: pointer;
+            width: 100%; padding: 16px; background: var(--brand); 
+            color: white; border: none; border-radius: 14px; 
+            font-size: 1rem; font-weight: 700; cursor: pointer; 
+            margin-top: 10px; box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
             display: flex; justify-content: center; align-items: center; gap: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
-        .portal-btn:hover { background: #000; transform: translateY(-1px); }
+        .analyze-btn:active { transform: scale(0.98); }
 
-        /* --- Results Area --- */
+        /* --- Visuals --- */
         #results-view, #portal-view { display: none; }
-        .slide-up { animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .slide-up { animation: slideUp 0.4s ease-out; }
 
         .aqi-card {
-            text-align: center; 
-            padding: 40px 20px; 
-            color: white; 
-            border-radius: 20px; 
-            margin-bottom: 24px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            background: #eee;
-            transition: all 0.5s ease;
-            position: relative;
-            overflow: hidden;
+            text-align: center; padding: 30px 15px; color: white; 
+            border-radius: 20px; margin-bottom: 20px; 
+            background: #eee; position: relative; overflow: hidden;
         }
         
+        .aqi-val { font-size: 4rem; font-weight: 900; line-height: 1; margin-bottom: 5px; }
+        .aqi-label { font-size: 1.4rem; font-weight: 700; opacity: 0.95; }
+        .aqi-meta { font-size: 0.85rem; margin-top: 8px; opacity: 0.9; }
+
+        /* --- Weather Grid (Mobile Optimized) --- */
+        .weather-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); 
+            gap: 10px; 
+        }
+        .weather-item { 
+            background: #f9fafb; padding: 10px; border-radius: 12px; 
+            text-align: center; border: 1px solid #eee; 
+        }
+        .w-val { font-weight: 800; font-size: 1rem; color: var(--dark); }
+        .w-label { font-size: 0.7rem; color: var(--gray); margin-top: 2px; }
+
+        /* --- Chart Bars (Fixed Units) --- */
+        .chart-row { display: flex; align-items: center; margin-bottom: 12px; }
+        .chart-label { width: 45px; font-size: 0.8rem; font-weight: 700; color: var(--gray); flex-shrink: 0; }
+        .chart-track { flex-grow: 1; height: 10px; background: #F3F4F6; border-radius: 5px; overflow: hidden; margin: 0 10px; }
+        .chart-fill { height: 100%; width: 0%; border-radius: 5px; transition: width 1s ease-out; }
+        /* Increased width for value to prevent wrapping/cutting off */
+        .chart-val { width: 85px; font-size: 0.8rem; text-align: right; color: var(--dark); font-weight: 600; flex-shrink: 0; }
+
+        .back-btn {
+            background: none; border: none; color: var(--gray); font-weight: 600; 
+            cursor: pointer; display: flex; align-items: center; gap: 5px;
+            margin-bottom: 10px; padding: 0; font-size: 0.9rem;
+        }
+
+        /* --- Portal --- */
+        .portal-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .risk-card {
+            background: #fff; border-radius: 14px; padding: 16px;
+            border-left: 5px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .risk-title { font-weight: 800; margin-bottom: 6px; font-size: 0.95rem; color: #1F2937; display: flex; justify-content: space-between;}
+        .risk-desc { font-size: 0.85rem; color: #4B5563; line-height: 1.5; }
+        
+        .guidance-row { display: flex; gap: 8px; margin-top: 10px; }
+        .guide-item { 
+            flex: 1; text-align: center; padding: 10px; border-radius: 8px; 
+            font-size: 0.8rem; background: #F3F4F6; color: #4B5563; font-weight: 600;
+        }
+
+        .portal-btn {
+            background: var(--dark); color: white; margin-top: 15px;
+            border: none; width: 100%; padding: 15px; border-radius: 12px;
+            font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+
+        /* --- Modals & Utils --- */
+        .modal { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 100; backdrop-filter: blur(2px); }
+        .modal-content { background: white; margin: 20px; padding: 20px; border-radius: 16px; margin-top: 60px; }
+        .demo-btn { width: 100%; margin-bottom: 8px; padding: 12px; border: 1px solid #E5E7EB; background: #F9FAFB; border-radius: 10px; cursor: pointer; text-align: left; font-size: 0.9rem;}
+
+        .spinner {
+            border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top: 2px solid white; width: 18px; height: 18px; animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
         /* Gradients */
         .bg-good { background: linear-gradient(135deg, #059669 0%, #34D399 100%); }
         .bg-satisfactory { background: linear-gradient(135deg, #65A30D 0%, #A3E635 100%); }
@@ -258,74 +241,16 @@
         .bg-poor { background: linear-gradient(135deg, #EA580C 0%, #FB923C 100%); }
         .bg-very-poor { background: linear-gradient(135deg, #DC2626 0%, #F87171 100%); }
         .bg-severe { background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 100%); }
-
-        .aqi-val { font-size: 4.5rem; font-weight: 900; line-height: 1; margin-bottom: 5px; }
-        .aqi-label { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.5px; opacity: 0.95; }
-        .aqi-meta { font-size: 0.9rem; margin-top: 10px; opacity: 0.9; font-weight: 500; }
-
-        /* Bars */
-        .chart-row { display: flex; align-items: center; margin-bottom: 15px; }
-        .chart-label { width: 50px; font-size: 0.85rem; font-weight: 700; color: var(--gray); }
-        .chart-track { flex-grow: 1; height: 12px; background: #F3F4F6; border-radius: 6px; overflow: hidden; margin: 0 12px; }
-        .chart-fill { height: 100%; width: 0%; border-radius: 6px; transition: width 1s ease-out; }
-        .chart-val { width: 65px; font-size: 0.85rem; text-align: right; color: var(--dark); font-weight: 600; white-space: nowrap; }
-
-        .back-btn {
-            background: none; border: none; color: var(--gray); font-weight: 600; 
-            cursor: pointer; display: flex; align-items: center; gap: 5px;
-            margin-bottom: 15px; padding: 0; font-size: 0.9rem;
-        }
-        .back-btn:hover { color: var(--brand); }
-
-        /* Weather Grid */
-        .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        .weather-item { background: #f9fafb; padding: 12px; border-radius: 12px; text-align: center; border: 1px solid #eee; }
-        .w-val { font-weight: 800; font-size: 1.1rem; color: var(--dark); }
-        .w-label { font-size: 0.75rem; color: var(--gray); text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
-
-        /* --- PORTAL STYLES --- */
-        .portal-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
-        .risk-card {
-            background: #fff; border-radius: 14px; padding: 18px;
-            border-left: 6px solid #ccc; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-        }
+        
         .risk-high { border-color: var(--risk-high); background: #FEF2F2; }
         .risk-med { border-color: var(--risk-mod); background: #FFFBEB; }
         .risk-low { border-color: var(--risk-low); background: #ECFDF5; }
         .risk-severe { border-color: var(--risk-severe); background: #FEE2E2; color: #7F1D1D; }
-        
-        .risk-title { font-weight: 800; margin-bottom: 8px; font-size: 1rem; color: #1F2937; display: flex; justify-content: space-between; align-items: center;}
-        .risk-desc { font-size: 0.9rem; color: #4B5563; line-height: 1.5; }
-        
-        .guidance-row { display: flex; justify-content: space-between; margin-top: 10px; gap: 10px;}
-        .guide-item { 
-            flex: 1; text-align: center; padding: 10px; border-radius: 10px; font-size: 0.8rem; background: #F3F4F6; color: #4B5563; font-weight: 600;
-        }
-        .guide-alert { background: #FEE2E2; color: #991B1B; }
-
-        .citation-box {
-            font-size: 0.75rem; color: #666; margin-top: 20px; padding: 10px; background: #f0f0f0; border-radius: 8px; font-style: italic; line-height: 1.4;
-        }
-
-        /* Modal */
-        .modal { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 100; backdrop-filter: blur(4px); }
-        .modal-content { background: white; margin: 20px; padding: 24px; border-radius: 16px; margin-top: 80px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-        .demo-btn { width: 100%; margin-bottom: 10px; padding: 14px; border: 1px solid #E5E7EB; background: #F9FAFB; border-radius: 10px; cursor: pointer; text-align: left; font-weight: 500; color: #374151; transition: all 0.2s;}
-        .demo-btn:hover { background: #F3F4F6; border-color: #D1D5DB; }
-
-        @keyframes slideUp { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        @keyframes slideDown { from { transform: translateY(-40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        
-        .spinner {
-            border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top: 3px solid white; width: 20px; height: 20px; animation: spin 1s linear infinite;
-        }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         /* Portal Gauge */
-        .aqhi-meter { height: 10px; background: #eee; border-radius: 5px; margin: 10px 0; overflow: hidden; display: flex; }
-        .aqhi-segment { height: 100%; flex: 1; }
-        .aqhi-val-display { font-size: 2rem; font-weight: 900; color: var(--brand-dark); text-align: center; }
-        .aqhi-label-display { text-align: center; font-size: 0.9rem; font-weight: 600; color: var(--gray); margin-bottom: 10px; }
+        .aqhi-meter { height: 8px; background: #eee; border-radius: 4px; margin: 10px 0; overflow: hidden; display: flex; }
+        .aqhi-val-display { font-size: 1.8rem; font-weight: 900; color: var(--brand-dark); text-align: center; }
+        .aqhi-label-display { text-align: center; font-size: 0.85rem; font-weight: 600; color: var(--gray); margin-bottom: 8px; }
 
     </style>
 </head>
@@ -336,9 +261,7 @@
         <div class="brand">
             <span>☁️</span> AirLink
         </div>
-        <button class="settings-btn" onclick="openSettings()" title="Settings & Demo">
-            ⚙️
-        </button>
+        <button class="settings-btn" onclick="openSettings()">⚙️</button>
     </header>
 
     <!-- INPUT VIEW -->
@@ -356,17 +279,16 @@
         <div class="card">
             <div class="section-title"><span>📍</span> Location</div>
             <div class="input-group">
-                <input type="text" id="cityInput" placeholder="City Name (e.g. Mumbai)" value="Delhi">
+                <input type="text" id="cityInput" placeholder="City Name" value="Delhi">
             </div>
-            
-            <div style="margin-top:15px;">
-                <label style="font-size:0.8rem; color:var(--gray); font-weight:600; display:block; margin-bottom:5px;">Check Specific Date (Optional)</label>
+            <div style="margin-top:12px;">
+                <label style="font-size:0.75rem; color:var(--gray); font-weight:600; display:block; margin-bottom:4px;">Date (Optional)</label>
                 <input type="date" id="dateInput">
             </div>
         </div>
 
         <div class="card">
-            <div class="section-title"><span>🩺</span> Current Symptoms</div>
+            <div class="section-title"><span>🩺</span> Symptoms</div>
             <div class="symptom-grid">
                 <div class="symptom-btn" onclick="toggleSymptom(this)"><i>🤕</i><span>Headache</span></div>
                 <div class="symptom-btn" onclick="toggleSymptom(this)"><i>😮‍💨</i><span>Cough</span></div>
@@ -384,41 +306,43 @@
             Check Air Quality <span>➔</span>
         </button>
         
-        <p style="text-align:center; margin-top:15px; font-size:0.85rem; color:var(--gray); cursor:pointer; text-decoration:underline;" onclick="forceScenario('delhi_winter')">
+        <p style="text-align:center; margin-top:15px; font-size:0.8rem; color:var(--gray); cursor:pointer; text-decoration:underline;" onclick="forceScenario('delhi_winter')">
             View Demo Analysis
         </p>
     </div>
 
     <!-- RESULTS VIEW -->
     <div class="content" id="results-view">
-        <button class="back-btn" onclick="goBack()">← Back to Profile</button>
+        <button class="back-btn" onclick="goBack()">← Back to Inputs</button>
         
         <div class="aqi-card" id="aqi-card-bg">
             <div class="aqi-val" id="res-aqi">--</div>
-            <div class="aqi-label" id="res-status">Analyzing...</div>
-            <div class="aqi-meta" id="res-meta">Fetching Data...</div>
+            <div class="aqi-label" id="res-status">--</div>
+            <div class="aqi-meta" id="res-meta">--</div>
         </div>
 
         <div class="card">
             <div class="section-title">Weather Conditions</div>
             <div class="weather-grid">
                 <div class="weather-item">
-                    <div class="w-val" id="w-temp">--°C</div>
+                    <div class="w-val" id="w-temp">--</div>
                     <div class="w-label">Temp</div>
                 </div>
                 <div class="weather-item">
-                    <div class="w-val" id="w-hum">--%</div>
+                    <div class="w-val" id="w-hum">--</div>
                     <div class="w-label">Humidity</div>
                 </div>
                 <div class="weather-item">
                     <div class="w-val" id="w-wind">--</div>
                     <div class="w-label">Wind</div>
                 </div>
+                <!-- Removed Precipitation -->
             </div>
         </div>
 
         <div class="card">
             <div class="section-title">Pollutant Levels</div>
+            <!-- Units added inline for clarity on mobile -->
             <div class="chart-row">
                 <div class="chart-label">PM2.5</div>
                 <div class="chart-track"><div class="chart-fill" id="bar-pm25"></div></div>
@@ -443,9 +367,7 @@
 
         <div class="card" style="border-left: 4px solid var(--brand);">
             <div class="section-title" style="color:var(--brand);">Health Link</div>
-            <div class="analysis-text" id="res-analysis">
-                Calculated based on your symptoms...
-            </div>
+            <div class="analysis-text" id="res-analysis">...</div>
         </div>
 
         <button class="portal-btn" onclick="openPortal()">
@@ -458,18 +380,14 @@
         <button class="back-btn" onclick="closePortal()">← Back to Results</button>
         
         <div class="card" style="background:var(--brand-light); border:1px solid var(--brand); text-align:center; padding:15px;">
-             <h2 style="margin:0; color:var(--brand); font-size:1.3rem;">Health Risk Portal</h2>
-             <p style="margin:5px 0 0; font-size:0.9rem; color:var(--brand-dark);">Predictive modeling based on recent studies.</p>
+             <h2 style="margin:0; color:var(--brand); font-size:1.2rem;">Health Risk Portal</h2>
+             <p style="margin:4px 0 0; font-size:0.8rem; color:var(--brand-dark);">Based on George et al. (2025)</p>
         </div>
 
-        <div id="portal-content" class="portal-grid">
-            <!-- Dynamic Content -->
-        </div>
+        <div id="portal-content" class="portal-grid"></div>
         
-        <div class="citation-box">
-            <strong>Methodology References:</strong><br>
-            1. Hospitalization/Mortality Risk Index based on <em>George et al. (2025)</em>: "A framework for city-specific air quality health index...".<br>
-            2. Sensitivity factors (PM2.5/NO2 weights) validated by <em>Ansari & Quaff (2025)</em>: "Predictive modelling of hourly AQI using DL techniques...".
+        <div class="citation-box" style="font-size:0.7rem; color:#888; margin-top:20px; font-style:italic;">
+            Model Ref: George et al. (2025) & Ansari/Quaff (2025).
         </div>
     </div>
 </div>
@@ -481,13 +399,7 @@
             <h3 style="margin:0;">Settings</h3>
             <span onclick="closeSettings()" style="cursor:pointer; font-size:1.5rem;">&times;</span>
         </div>
-        
-        <p style="font-size:0.9rem; color:#666; margin-bottom:20px;">
-            <strong>Data Source:</strong> Open-Meteo API (Free)<br>
-            Using CPCB (India) Index Standards.
-        </p>
-        
-        <label style="font-weight:700; color:var(--dark); display:block; margin-bottom:10px;">Load Demo Scenario</label>
+        <p style="font-size:0.85rem; color:#666;">Data: Open-Meteo (Free). CPCB Standards.</p>
         <button class="demo-btn" onclick="forceScenario('delhi_winter')">🔴 Delhi Smog (Severe)</button>
         <button class="demo-btn" onclick="forceScenario('mumbai_traffic')">🟠 Mumbai Traffic (NO2)</button>
         <button class="demo-btn" onclick="forceScenario('rajasthan_dust')">🟡 Jaipur Dust (PM10)</button>
@@ -496,31 +408,19 @@
 </div>
 
 <script>
-    // --- STATE MANAGEMENT ---
-    let state = {
-        city: 'Delhi',
-        symptoms: [],
-        sensitivities: [],
-        lastData: null, // Stores pollution data for the portal
-        lastAqi: 0
-    };
-
-    const weatherMap = {
-        0: "Clear", 1: "Clear", 2: "Cloudy", 3: "Overcast",
-        45: "Foggy", 48: "Fog", 51: "Drizzle", 61: "Rain", 71: "Snow", 95: "Storm"
-    };
-
-    // --- UI HELPERS ---
+    let state = { city: 'Delhi', symptoms: [], sensitivities: [], lastData: null, lastAqi: 0 };
+    const weatherMap = { 0: "Clear", 1: "Clear", 2: "Cloudy", 3: "Overcast", 45: "Foggy", 48: "Fog", 51: "Drizzle", 61: "Rain", 71: "Snow", 95: "Storm" };
+    
     document.getElementById('dateInput').max = new Date().toISOString().split("T")[0];
 
+    // UI Functions
     function openSettings() { document.getElementById('settingsModal').style.display = 'block'; }
     function closeSettings() { document.getElementById('settingsModal').style.display = 'none'; }
-
     function toggleChip(el) { el.classList.toggle('active'); updateState(); }
     function toggleSymptom(el) { el.classList.toggle('selected'); updateState(); }
-
+    
     function updateState() {
-        state.sensitivities = Array.from(document.querySelectorAll('.chip.active')).map(e => e.getAttribute('data-val'));
+        state.sensitivities = Array.from(document.querySelectorAll('.chip.active')).map(e => e.dataset.val);
         state.symptoms = Array.from(document.querySelectorAll('.symptom-btn.selected')).map(e => e.querySelector('span').innerText);
     }
 
@@ -528,353 +428,223 @@
         document.getElementById('results-view').style.display = 'none';
         document.getElementById('portal-view').style.display = 'none';
         document.getElementById('input-view').style.display = 'block';
-        resetButton();
+        document.getElementById('main-btn').innerHTML = 'Check Air Quality <span>➔</span>';
+        document.getElementById('main-btn').disabled = false;
     }
 
-    function setLoading(isLoading) {
-        const btn = document.getElementById('main-btn');
-        if (isLoading) {
-            btn.innerHTML = '<div class="spinner"></div> Processing...';
-            btn.disabled = true;
-        } else {
-            resetButton();
-        }
-    }
-
-    function resetButton() {
-        const btn = document.getElementById('main-btn');
-        btn.innerHTML = 'Check Air Quality <span>➔</span>';
-        btn.disabled = false;
-    }
-
-    // --- PORTAL LOGIC ---
+    // Portal Functions
     function openPortal() {
         document.getElementById('results-view').style.display = 'none';
-        const pView = document.getElementById('portal-view');
-        pView.style.display = 'block';
-        pView.classList.add('slide-up');
-        generatePortalContent();
+        const p = document.getElementById('portal-view');
+        p.style.display = 'block';
+        p.classList.add('slide-up');
+        generatePortal();
     }
-
     function closePortal() {
         document.getElementById('portal-view').style.display = 'none';
         document.getElementById('results-view').style.display = 'block';
     }
 
-    function generatePortalContent() {
-        const container = document.getElementById('portal-content');
+    function generatePortal() {
+        const c = document.getElementById('portal-content');
         const d = state.lastData;
-        const cityName = state.city.toLowerCase();
-        
+        const city = state.city.toLowerCase();
         if(!d) return;
 
-        // --- PREDICTIVE MODELLING (Based on George et al. 2025) ---
-        let beta_pm, beta_o3, beta_no2, ref_max_Et;
+        // Model Coefficients
+        let b_pm=0.00016, b_o3=0.00125, b_no2=0.0004, ref=0.044;
+        if(city.includes('delhi')) { b_pm=0.00020; b_o3=d.o3>52?0.00005:0.00094; b_no2=d.no2>65?0.00023:0.00031; ref=0.032; }
+        else if(city.includes('varanasi')) { b_pm=0.00017; b_o3=d.o3>52?0.0017:0.0027; b_no2=0.0016; ref=0.116; }
 
-        if (cityName.includes('delhi')) {
-            beta_pm = 0.00020;
-            beta_o3 = d.o3 > 52 ? 0.00005 : 0.00094; 
-            beta_no2 = d.no2 > 65 ? 0.00023 : 0.00031;
-            ref_max_Et = 0.032; 
-        } else if (cityName.includes('varanasi')) {
-            beta_pm = 0.00017;
-            beta_o3 = d.o3 > 52 ? 0.0017 : 0.0027; 
-            beta_no2 = 0.0016; 
-            ref_max_Et = 0.116; 
-        } else {
-            beta_pm = 0.00016;
-            beta_o3 = d.o3 > 52 ? 0.00025 : 0.00125;
-            beta_no2 = d.no2 > 65 ? 0.00029 : 0.0004;
-            ref_max_Et = 0.044;
-        }
-
-        let Et = (beta_pm * d.pm2_5) + (beta_o3 * d.o3) + (beta_no2 * d.no2);
-        let aqhi_val = (100 * Et) / 0.15; 
-        aqhi_val = Math.min(Math.max(aqhi_val, 0), 100); 
+        let Et = (b_pm * d.pm2_5) + (b_o3 * d.o3) + (b_no2 * d.no2);
         
-        let aqhi_class = "Low";
-        let aqhi_color = "risk-low";
-        let aqhi_msg = "Minimal risk of hospitalization for general population.";
+        // AQHI calculation safety check
+        let aqhi = 0;
+        if (!isNaN(Et)) {
+            aqhi = Math.min((100 * Et) / 0.15, 100);
+        }
+        
+        let risk="Low", color="risk-low", msg="Minimal risk.";
+        if(aqhi>16) { risk="Satisfactory"; color="risk-low"; }
+        if(aqhi>33) { risk="Moderate"; color="risk-med"; msg="Increased risk for sensitive groups."; }
+        if(aqhi>50) { risk="High"; color="risk-high"; msg="Respiratory admissions likely to rise."; }
+        if(aqhi>67) { risk="Very High"; color="risk-high"; }
+        if(aqhi>84) { risk="Severe"; color="risk-severe"; msg="Emergency conditions."; }
 
-        if(aqhi_val > 16) { aqhi_class = "Satisfactory"; aqhi_color = "risk-low"; }
-        if(aqhi_val > 33) { aqhi_class = "Moderate"; aqhi_color = "risk-med"; aqhi_msg = "Increased risk for those with pre-existing conditions."; }
-        if(aqhi_val > 50) { aqhi_class = "High"; aqhi_color = "risk-high"; aqhi_msg = "Significant risk. Hospital admissions for respiratory issues likely to rise."; }
-        if(aqhi_val > 67) { aqhi_class = "Very High"; aqhi_color = "risk-high"; }
-        if(aqhi_val > 84) { aqhi_class = "Severe"; aqhi_color = "risk-severe"; aqhi_msg = "Emergency conditions. High probability of acute health events."; }
-
-        if(state.sensitivities.includes('Asthma') && aqhi_val > 33) {
-            aqhi_msg = "<strong>Asthma Alert:</strong> High probability of exacerbation. Keep rescue medication ready.";
-            aqhi_class += " (Elevated)";
+        if(state.sensitivities.includes('Asthma') && aqhi>33) {
+            msg = "<strong>Asthma Alert:</strong> High exacerbation probability.";
+            risk += " (Elevated)";
         }
 
-        let content = `
+        // Handle NaN display for AQHI
+        let displayVal = isNaN(aqhi) ? "--" : Math.round(aqhi);
+
+        c.innerHTML = `
             <div class="risk-card">
-                <div class="risk-title">Predictive Hospital Risk (AQHI)</div>
-                <div class="aqhi-val-display">${Math.round(aqhi_val)}/100</div>
-                <div class="aqhi-label-display" style="color:var(--${aqhi_color})">${aqhi_class} Risk</div>
+                <div class="risk-title">Hospital Risk (AQHI)</div>
+                <div class="aqhi-val-display">${displayVal}/100</div>
+                <div class="aqhi-label-display" style="color:var(--${color})">${risk} Risk</div>
                 <div class="aqhi-meter">
-                    <div style="background:#10B981; flex:1; opacity:${aqhi_val<33?1:0.3}"></div>
-                    <div style="background:#F59E0B; flex:1; opacity:${aqhi_val>=33 && aqhi_val<66?1:0.3}"></div>
-                    <div style="background:#EF4444; flex:1; opacity:${aqhi_val>=66?1:0.3}"></div>
+                    <div style="background:#10B981; flex:1; opacity:${aqhi<33?1:0.3}"></div>
+                    <div style="background:#F59E0B; flex:1; opacity:${aqhi>=33&&aqhi<66?1:0.3}"></div>
+                    <div style="background:#EF4444; flex:1; opacity:${aqhi>=66?1:0.3}"></div>
                 </div>
-                <div class="risk-desc">${aqhi_msg}</div>
+                <div class="risk-desc">${msg}</div>
             </div>
-        `;
+            
+            <!-- Dominant Risk Factor (Cleaned) -->
+            <div class="risk-card" style="border-left-color:#4F46E5;">
+                <div class="risk-title">Primary Driver</div>
+                <div class="risk-desc">
+                    Based on current levels, <strong>${state.dominant}</strong> is the main contributor to health risks.
+                </div>
+            </div>
 
-        let windows = aqhi_val < 33 ? "Open" : "Close";
-        let exercise = aqhi_val < 33 ? "Safe" : "Avoid";
-        
-        content += `
             <div class="risk-card">
                 <div class="risk-title">Activity Guidance</div>
                 <div class="guidance-row">
-                    <div class="guide-item">🏃 Exercise<br>${exercise}</div>
-                    <div class="guide-item">🪟 Windows<br>${windows}</div>
+                    <div class="guide-item">🏃 Exercise<br>${aqhi<33?'Safe':'Avoid'}</div>
+                    <div class="guide-item">🪟 Windows<br>${aqhi<33?'Open':'Close'}</div>
                 </div>
             </div>
         `;
-
-        container.innerHTML = content;
     }
 
-    function createRiskCard(title, text, level) {
-        let icon = level === 'high' ? '⚠️' : (level === 'med' ? '✋' : 'ℹ️');
-        return `
-            <div class="risk-card risk-${level}">
-                <div class="risk-title"><span>${title}</span> <span>${icon}</span></div>
-                <div class="risk-desc">${text}</div>
-            </div>
-        `;
-    }
-
-    // --- CPCB CALCULATOR (Includes Ozone) ---
-    function calcAQI_India(pm25, pm10, no2, o3) {
-        const calc = (conc, lowC, highC, lowI, highI) => Math.round(((highI - lowI) / (highC - lowC)) * (conc - lowC) + lowI);
-        
-        let i_pm25 = 0;
-        if (pm25 <= 30) i_pm25 = calc(pm25, 0, 30, 0, 50);
-        else if (pm25 <= 60) i_pm25 = calc(pm25, 31, 60, 51, 100);
-        else if (pm25 <= 90) i_pm25 = calc(pm25, 61, 90, 101, 200);
-        else if (pm25 <= 120) i_pm25 = calc(pm25, 91, 120, 201, 300);
-        else if (pm25 <= 250) i_pm25 = calc(pm25, 121, 250, 301, 400);
-        else i_pm25 = 401;
-
-        let i_pm10 = 0;
-        if (pm10 <= 50) i_pm10 = calc(pm10, 0, 50, 0, 50);
-        else if (pm10 <= 100) i_pm10 = calc(pm10, 51, 100, 51, 100);
-        else if (pm10 <= 250) i_pm10 = calc(pm10, 101, 250, 101, 200);
-        else if (pm10 <= 350) i_pm10 = calc(pm10, 251, 350, 201, 300);
-        else if (pm10 <= 430) i_pm10 = calc(pm10, 351, 430, 301, 400);
-        else i_pm10 = 401;
-
-        let i_no2 = 0;
-        if (no2 <= 40) i_no2 = calc(no2, 0, 40, 0, 50);
-        else if (no2 <= 80) i_no2 = calc(no2, 41, 80, 51, 100);
-        else if (no2 <= 180) i_no2 = calc(no2, 81, 180, 101, 200);
-        else if (no2 <= 280) i_no2 = calc(no2, 181, 280, 201, 300);
-        else if (no2 <= 400) i_no2 = calc(no2, 281, 400, 301, 400);
-        else i_no2 = 401;
-
-        let i_o3 = 0;
-        if (o3 <= 50) i_o3 = calc(o3, 0, 50, 0, 50);
-        else if (o3 <= 100) i_o3 = calc(o3, 51, 100, 51, 100);
-        else if (o3 <= 168) i_o3 = calc(o3, 101, 168, 101, 200);
-        else if (o3 <= 208) i_o3 = calc(o3, 169, 208, 201, 300);
-        else if (o3 <= 748) i_o3 = calc(o3, 209, 748, 301, 400);
-        else i_o3 = 401;
-
-        let max = Math.max(i_pm25, i_pm10, i_no2, i_o3);
-        let driver = 'PM2.5';
-        if (i_pm10 >= max) driver = 'PM10';
-        if (i_no2 >= max) driver = 'NO2';
-        if (i_o3 >= max) driver = 'OZONE';
-
-        return { aqi: max, main: driver };
-    }
-
-    // --- MAIN ACTION ---
+    // Logic
     async function startAnalysis() {
         state.city = document.getElementById('cityInput').value;
         const dateVal = document.getElementById('dateInput').value;
+        if(!state.city || state.symptoms.length===0) { alert("Please enter city & symptoms"); return; }
 
-        if (!state.city) { alert("Please enter a city name."); return; }
-        if (state.symptoms.length === 0) { alert("Please select at least one symptom."); return; }
-
-        setLoading(true);
+        const btn = document.getElementById('main-btn');
+        btn.innerHTML = '<div class="spinner"></div> Processing...'; btn.disabled = true;
 
         try {
-            const geoRes = await fetch(`https://nominatim.openstreetmap.org/search?q=${state.city}&format=json&limit=1`, { headers: { 'User-Agent': 'AirLinkDemo/1.0' } });
-            const geoData = await geoRes.json();
-            if (!geoData.length) throw new Error("City not found.");
+            const geo = await fetch(`https://nominatim.openstreetmap.org/search?q=${state.city}&format=json&limit=1`).then(r=>r.json());
+            if(!geo.length) throw new Error("City not found");
+            const { lat, lon } = geo[0];
+
+            let url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm10,pm2_5,nitrogen_dioxide,ozone&timezone=auto`;
+            if(dateVal) url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=pm10,pm2_5,nitrogen_dioxide,ozone&start_date=${dateVal}&end_date=${dateVal}&timezone=auto`;
+
+            try {
+                const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`);
+                const w = await wRes.json();
+                state.w = { t: w.current.temperature_2m, h: w.current.relative_humidity_2m, ws: w.current.wind_speed_10m, c: w.current.weather_code };
+            } catch(e){}
+
+            const data = await fetch(url).then(r=>r.json());
             
-            const { lat, lon } = geoData[0];
-            let apiUrl = "", weatherLabel = "", isHistorical = !!dateVal;
+            // Sanitize Data (Default to 0 if null/undefined)
+            let d = { pm2_5:0, pm10:0, no2:0, o3:0 };
 
-            if (isHistorical) {
-                apiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=pm10,pm2_5,nitrogen_dioxide,ozone&start_date=${dateVal}&end_date=${dateVal}&timezone=auto`;
+            if(dateVal) {
+                const avg = arr => arr ? arr.reduce((a,b)=>a+(b||0),0)/arr.length : 0;
+                d.pm2_5 = avg(data.hourly.pm2_5);
+                d.pm10 = avg(data.hourly.pm10);
+                d.no2 = avg(data.hourly.nitrogen_dioxide);
+                d.o3 = avg(data.hourly.ozone);
             } else {
-                // Fetch Current Weather & Air Quality
-                // Removed precipitation from API call
-                apiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm10,pm2_5,nitrogen_dioxide,ozone&timezone=auto`;
-                
-                try {
-                    // Removed precipitation from API call
-                    const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`);
-                    const wData = await wRes.json();
-                    
-                    state.weatherData = {
-                        temp: wData.current.temperature_2m,
-                        hum: wData.current.relative_humidity_2m,
-                        wind: wData.current.wind_speed_10m,
-                        code: wData.current.weather_code
-                    };
-                    weatherLabel = weatherMap[state.weatherData.code] || "";
-                } catch(e) {}
+                d.pm2_5 = data.current.pm2_5 || 0;
+                d.pm10 = data.current.pm10 || 0;
+                d.no2 = data.current.nitrogen_dioxide || 0;
+                d.o3 = data.current.ozone || 0;
             }
-
-            const res = await fetch(apiUrl);
-            const data = await res.json();
-            
-            let resultObj = { pm2_5: 0, pm10: 0, no2: 0, o3: 0, weather: weatherLabel, type: isHistorical ? 'Avg' : 'Live' };
-
-            if (isHistorical) {
-                const getAvg = (arr) => arr.reduce((a,b)=>a+b,0) / arr.length;
-                resultObj.pm2_5 = getAvg(data.hourly.pm2_5);
-                resultObj.pm10 = getAvg(data.hourly.pm10);
-                resultObj.no2 = getAvg(data.hourly.nitrogen_dioxide);
-                resultObj.o3 = getAvg(data.hourly.ozone);
-            } else {
-                resultObj.pm2_5 = data.current.pm2_5;
-                resultObj.pm10 = data.current.pm10;
-                resultObj.no2 = data.current.nitrogen_dioxide;
-                resultObj.o3 = data.current.ozone;
-            }
-
-            renderResults(resultObj);
-
-        } catch (error) {
-            console.error(error);
-            if(confirm("Could not fetch live data. View Demo Scenario?")) forceScenario('delhi_winter');
-            else setLoading(false);
+            render(d);
+        } catch(e) {
+            console.log(e);
+            if(confirm("Connection failed. Show Demo?")) forceScenario('delhi_winter');
+            else { btn.innerHTML='Check Air Quality <span>➔</span>'; btn.disabled=false; }
         }
     }
 
-    function forceScenario(type) {
+    function forceScenario(t) {
         closeSettings();
-        let mock = { pm2_5: 15, pm10: 30, no2: 15, o3: 40, weather: 'Clear', type: 'Demo' };
-        state.weatherData = { temp: 25, hum: 40, wind: 10, code: 0 };
-
-        if(type === 'delhi_winter') {
-            state.city = "Delhi"; state.symptoms = ["Cough", "Eye Burn"];
-            mock = { pm2_5: 280, pm10: 350, no2: 80, o3: 45, weather: 'Smog', type: 'Demo' }; 
-            state.weatherData = { temp: 12, hum: 75, wind: 2, code: 45 };
-        } else if (type === 'mumbai_traffic') {
-            state.city = "Mumbai"; state.symptoms = ["Breath"];
-            mock = { pm2_5: 65, pm10: 110, no2: 150, o3: 30, weather: 'Haze', type: 'Demo' };
-            state.weatherData = { temp: 30, hum: 80, wind: 5, code: 2 };
-        } else if (type === 'rajasthan_dust') {
-            state.city = "Jaipur"; state.symptoms = ["Sneeze", "Eye Burn"];
-            mock = { pm2_5: 45, pm10: 400, no2: 20, o3: 50, weather: 'Windy', type: 'Demo' };
-            state.weatherData = { temp: 35, hum: 20, wind: 25, code: 1 };
-        } else if (type === 'kerala_rain') {
-            state.city = "Kochi"; state.symptoms = ["Headache"];
-            mock = { pm2_5: 12, pm10: 25, no2: 8, o3: 20, weather: 'Rain', type: 'Demo' };
-            state.weatherData = { temp: 26, hum: 90, wind: 15, code: 61 };
-        }
-        
-        document.querySelectorAll('.symptom-btn').forEach(b => {
-             const txt = b.querySelector('span').innerText;
-             if(state.symptoms.includes(txt)) b.classList.add('selected');
-        });
-
-        renderResults(mock);
+        let m = { pm2_5:15, pm10:30, no2:15, o3:40 };
+        state.w = { t:25, h:40, ws:10, c:0 };
+        if(t==='delhi_winter') { m={pm2_5:280, pm10:350, no2:80, o3:45}; state.w={t:12, h:75, ws:2, c:45}; }
+        else if(t==='mumbai_traffic') { m={pm2_5:65, pm10:110, no2:150, o3:30}; state.w={t:30, h:80, ws:5, c:2}; }
+        else if(t==='rajasthan_dust') { m={pm2_5:45, pm10:400, no2:20, o3:50}; state.w={t:35, h:20, ws:25, c:1}; }
+        else if(t==='kerala_rain') { m={pm2_5:12, pm10:25, no2:8, o3:20}; state.w={t:26, h:90, ws:15, c:61}; }
+        render(m);
     }
 
-    function renderResults(data) {
-        document.getElementById('input-view').style.display = 'none';
-        const resView = document.getElementById('results-view');
-        resView.style.display = 'block';
-        resView.classList.add('slide-up');
+    function render(d) {
+        state.lastData = d;
+        document.getElementById('input-view').style.display='none';
+        const v = document.getElementById('results-view');
+        v.style.display='block'; v.classList.add('slide-up');
 
-        // Keep raw values for calculations
-        const res = calcAQI_India(data.pm2_5, data.pm10, data.no2, data.o3);
-        
-        // SAVE DATA FOR PORTAL
-        state.lastData = data;
-        state.lastAqi = res.aqi;
+        // CPCB Calc
+        const calc = (c,l,h,li,hi) => Math.round(((hi-li)/(h-l))*(c-l)+li);
+        const getI = (c, b) => {
+            if(c<=b[0]) return calc(c,0,b[0],0,50);
+            if(c<=b[1]) return calc(c,b[0]+1,b[1],51,100);
+            if(c<=b[2]) return calc(c,b[1]+1,b[2],101,200);
+            if(c<=b[3]) return calc(c,b[2]+1,b[3],201,300);
+            if(c<=b[4]) return calc(c,b[3]+1,b[4],301,400);
+            return 401;
+        };
+        let aqi = Math.max(
+            getI(d.pm2_5, [30,60,90,120,250]),
+            getI(d.pm10, [50,100,250,350,430]),
+            getI(d.no2, [40,80,180,280,400]),
+            getI(d.o3, [50,100,168,208,748])
+        );
+        state.lastAqi = aqi;
 
+        // Determine Dominant Factor for display
+        let dominant = "PM2.5";
+        let maxI = getI(d.pm2_5, [30,60,90,120,250]);
+        if(getI(d.pm10, [50,100,250,350,430]) > maxI) dominant = "PM10";
+        if(getI(d.no2, [40,80,180,280,400]) > maxI) dominant = "NO2";
+        if(getI(d.o3, [50,100,168,208,748]) > maxI) dominant = "Ozone";
+        state.dominant = dominant;
+
+        // Visuals
         const card = document.getElementById('aqi-card-bg');
-        let status = "Good", bgClass = "bg-good";
-        card.className = "aqi-card";
+        let status="Good", cls="bg-good";
+        if(aqi>50) { status="Satisfactory"; cls="bg-satisfactory"; }
+        if(aqi>100) { status="Moderate"; cls="bg-moderate"; }
+        if(aqi>200) { status="Poor"; cls="bg-poor"; }
+        if(aqi>300) { status="Very Poor"; cls="bg-very-poor"; }
+        if(aqi>400) { status="Severe"; cls="bg-severe"; }
+        card.className = `aqi-card ${cls}`;
         
-        if (res.aqi <= 50) { status="Good"; bgClass="bg-good"; }
-        else if (res.aqi <= 100) { status="Satisfactory"; bgClass="bg-satisfactory"; }
-        else if (res.aqi <= 200) { status="Moderate"; bgClass="bg-moderate"; }
-        else if (res.aqi <= 300) { status="Poor"; bgClass="bg-poor"; }
-        else if (res.aqi <= 400) { status="Very Poor"; bgClass="bg-very-poor"; }
-        else { status="Severe"; bgClass="bg-severe"; }
-        
-        card.classList.add(bgClass);
-        document.getElementById('res-aqi').innerText = res.aqi;
+        document.getElementById('res-aqi').innerText = aqi;
         document.getElementById('res-status').innerText = status;
-        document.getElementById('res-meta').innerText = `${state.city} • ${data.weather || 'Live'}`;
+        document.getElementById('res-meta').innerText = `${state.city} • ${state.w?weatherMap[state.w.c]:'Live'}`;
 
-        // Convert for Display
-        updateBar('pm25', data.pm2_5, 250, 'µg/m³');
-        updateBar('pm10', data.pm10, 430, 'µg/m³');
-        updateBar('no2', data.no2 * 0.53, 150, 'ppb'); // Convert to ppb (~0.53)
-        updateBar('o3', data.o3 * 0.51, 130, 'ppb');   // Convert to ppb (~0.51)
+        // Bars
+        const setB = (id, v, m, u) => {
+            const el = document.getElementById(`bar-${id}`);
+            el.style.width='0%';
+            setTimeout(()=>{ 
+                el.style.width = Math.min((v/m)*100,100)+'%';
+                if(v/m < 0.3) el.style.background='#059669';
+                else if(v/m < 0.6) el.style.background='#EAB308';
+                else el.style.background='#DC2626';
+            },100);
+            document.getElementById(`val-${id}`).innerHTML = `${Math.round(v)} <small>${u}</small>`;
+        };
+        setB('pm25', d.pm2_5, 250, 'µg/m³');
+        setB('pm10', d.pm10, 430, 'µg/m³');
+        setB('no2', d.no2 * 0.53, 150, 'ppb');
+        setB('o3', d.o3 * 0.51, 130, 'ppb');
 
-        // Update Weather Grid
-        if (state.weatherData) {
-            document.getElementById('w-temp').innerText = state.weatherData.temp + "°C";
-            document.getElementById('w-hum').innerText = state.weatherData.hum + "%";
-            document.getElementById('w-wind').innerText = state.weatherData.wind + " km/h";
-        } else {
-            // Fallback if weather fetch failed or historical without granular weather
-            document.getElementById('w-temp').innerText = "--";
-            document.getElementById('w-hum').innerText = "--";
-            document.getElementById('w-wind').innerText = "--";
+        // Weather
+        if(state.w) {
+            document.getElementById('w-temp').innerText = state.w.t + "°C";
+            document.getElementById('w-hum').innerText = state.w.h + "%";
+            document.getElementById('w-wind').innerText = state.w.ws + " km/h";
         }
 
-        const analysisBox = document.getElementById('res-analysis');
-        let msgs = [];
-        
-        if (res.main === 'PM2.5' && data.pm2_5 > 60) {
-            msgs.push(`<strong>⚠️ High PM2.5 detected.</strong> Fine particles are likely penetrating deep into your lungs.`);
-            if (state.symptoms.some(s=>['Cough','Breath','Chest'].includes(s))) msgs.push(`Matches your reported <em>Cough/Chest</em> symptoms.`);
-        } 
-        else if (res.main === 'PM10' && data.pm10 > 100) {
-            msgs.push(`<strong>⚠️ High Dust Levels (PM10).</strong> Physical irritation of eyes/nose.`);
-            if (state.symptoms.some(s=>['Sneeze','Eye Burn','Runny Nose'].includes(s))) msgs.push(`Matches <em>Sneezing/Irritation</em>.`);
-        }
-        else if (res.main === 'NO2' && data.no2 > 80) {
-            msgs.push(`<strong>⚠️ High Traffic Fumes (NO2).</strong> Airway inflammation risk.`);
-        }
-        else if (res.main === 'OZONE' && data.o3 > 100) {
-            msgs.push(`<strong>⚠️ High Ozone Levels.</strong> Lung irritation likely. Avoid sunny outdoor activities.`);
-        }
-        else {
-            msgs.push(`Air quality is acceptable. Symptoms might be viral or indoor allergens.`);
-        }
-        analysisBox.innerHTML = msgs.join("<br>");
-        setLoading(false);
-    }
-
-    function updateBar(id, val, max, unit) {
-        const bar = document.getElementById(`bar-${id}`);
-        if(bar) {
-            bar.style.width = '0%';
-            setTimeout(() => {
-                let pct = (val / max) * 100;
-                if(pct > 100) pct = 100;
-                bar.style.width = `${pct}%`;
-                document.getElementById(`val-${id}`).innerText = `${Math.round(val)} <span style="font-size:0.7em">${unit}</span>`;
-                if(pct < 30) bar.style.background = "#059669";
-                else if(pct < 60) bar.style.background = "#EAB308";
-                else bar.style.background = "#DC2626";
-            }, 100);
-        }
+        // Analysis Text
+        let txt = "Air quality is acceptable.";
+        if(aqi>200) txt = "<strong>Warning:</strong> Poor air quality likely triggering your symptoms.";
+        else if(d.pm2_5>60) txt = "High PM2.5 levels detected. May cause breathing discomfort.";
+        else if(d.no2>80) txt = "Elevated Traffic Fumes (NO2). Can trigger inflammation.";
+        document.getElementById('res-analysis').innerHTML = txt;
     }
 </script>
 </body>
